@@ -21,6 +21,9 @@ htmlcov/
 web/node_modules/
 web/dist/
 
+# Local worktrees
+.claude/
+
 # OS / IDE
 .idea/
 .vscode/

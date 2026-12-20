@@ -160,6 +160,18 @@ OBJECTIVES: dict[str, Objective] = {
 }
 
 
+# Closed-form minimizers for every exported objective. The README does not
+# mark any of these as numerical-only, so none are skipped. A new objective
+# must be added here or the pin test fails.
+PINNED_MINIMA: dict[str, tuple[tuple[float, ...], float]] = {
+    "quad1d": ((2.0,), 0.0),
+    "valley1d": ((1.0,), 0.0),
+    "rosenbrock": ((1.0, 1.0), 0.0),
+    "stretched": ((0.0, 0.0), 0.0),
+    "sphere": ((0.0, 0.0), 0.0),
+}
+
+
 def get_objective(name: str) -> Objective:
     try:
         return OBJECTIVES[name]

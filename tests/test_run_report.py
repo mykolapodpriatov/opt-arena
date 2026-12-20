@@ -245,6 +245,18 @@ def test_a_useless_budget_is_a_usage_error(args: list[str]) -> None:
     assert exc.value.code == 2
 
 
+def test_unknown_method_is_a_usage_error() -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["run", "--function", "sphere", "--methods", "golden,not-a-method"])
+    assert exc.value.code == 2
+
+
+def test_blank_method_list_is_a_usage_error() -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["run", "--function", "sphere", "--methods", " , "])
+    assert exc.value.code == 2
+
+
 def test_json_carries_the_rank(capsys: object) -> None:
     main(["run", "--function", "sphere", "--json"])
     payload = json.loads(capsys.readouterr().out)  # type: ignore[attr-defined]

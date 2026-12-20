@@ -94,6 +94,13 @@ def main(argv: list[str] | None = None) -> int:
         methods = list(ALL_METHODS)
     else:
         methods = [m.strip() for m in args.methods.split(",") if m.strip()]
+        known = set(ALL_METHODS)
+        unknown = [name for name in methods if name not in known]
+        if unknown:
+            listed = ", ".join(repr(name) for name in unknown)
+            parser.error(f"unknown method {listed}; choose one of: {', '.join(ALL_METHODS)}")
+        if not methods:
+            parser.error(f"no methods given; choose one of: {', '.join(ALL_METHODS)}")
 
     budget = Budget(
         max_iter=args.max_iter,
